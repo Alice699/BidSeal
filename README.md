@@ -29,3 +29,19 @@ cc -std=c11 -Wall -Wextra -Werror -Iprogram/examples tests/policy.c -o /tmp/bids
 ```
 
 The C policy test exercises slot boundaries, incomplete rounds, one-sided reveals, normal settlement, and ties. It runs the same policy functions used by the program; it does not run a validator or measure throughput.
+
+## Repeat the Betanet tests
+
+Use three distinct, activated **file-backed Betanet test keys** in the Thru CLI. Do not use a mainnet key. Requires Node.js 22+ and curl. The runner only sends to the official Betanet endpoint; it caps the number of submissions and stops on an unexpected result or rate limit.
+
+```sh
+npm ci --ignore-scripts
+export BIDSEAL_CONFIRM_BETANET=1
+export BIDSEAL_BIDDER_A=your-betanet-bidder-a
+export BIDSEAL_BIDDER_B=your-betanet-bidder-b
+export BIDSEAL_SETTLER_ALIAS=your-betanet-third-account
+node scripts/betanet-run.mjs smoke
+node scripts/betanet-run.mjs compare
+```
+
+The comparison runs matched pairs: both commits update one round, or one commit updates each of two independent rounds. Each arm uses the same bidder identities, program, resource limits, and submission path. Round setup is outside the timer. Results include transaction signatures, execution costs, and inclusion slots fetched from RPC. Client timing includes network and response buffering. Same-slot inclusion does not prove parallel execution, and the sample cannot establish maximum TPS.
