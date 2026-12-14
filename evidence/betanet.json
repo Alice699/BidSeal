@@ -1,0 +1,72 @@
+{
+  "network": "Thru Betanet",
+  "deployment": "ts9pkCHpIj_xOFGFRZf1hoWIiCHEpxzXys4Umu9OfATGiEOuJ2j1fZrWuXdBgOrGNw2RPcFRvUKK72UDXtqPkuAB7K",
+  "result": {
+    "status": "verified",
+    "program": "taEm7xCK1nsq8O_85yV5ne6M9Ac5mbU1WdieidND2SSdYc",
+    "state": "taHfQ0XVGqRirhAdeaRXwp-gkivoTP3ORCbUGrMBOnTeHz",
+    "bids": [
+      "37",
+      "59"
+    ],
+    "winner": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI",
+    "slot": "7384550"
+  },
+  "receipts": [
+    {
+      "label": "initialize",
+      "signature": "tsfQ8DNCtU9OeeaqHWY9s-BOxCDCwOSrOsTibSGXoKd-AGyjnMwkMhik-aNC5G-lJZBvTxcsKdaMWO_VNYZeE6BxzU",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    },
+    {
+      "label": "bidder A commit",
+      "signature": "tsUnYUFujUWS3Yc8YMr-E9CBZZDitUu5ZUnw_xKbHAUotcyHSeBY_RtOrDhNNcw6Mrqn8kgIXDeccwC0tH4gMNCh07",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    },
+    {
+      "label": "bidder B commit",
+      "signature": "tsCIGKJgJYK15fUgz_EMIo8Q9oQls9IGqKRp1iRCSpk_hQtN2j34RtPJNl0iwmfta4qISf_QtDDTfCp4qfnUgUDhu0",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    },
+    {
+      "label": "bidder A reveal",
+      "signature": "ts4bC9Rg1Ro7DDl1_bcoI9FTbBu3Z5MtAM0tmzJtvps3MFcnI4J5Qalz3vlgCJaZK5U0T2xjssIRWT7dfijZehBB-6",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    },
+    {
+      "label": "bidder B wrong-salt reveal",
+      "signature": "tsgeBJL0TWsq6IvYdWMdWJIOlxxmJ0MnmQWbYYUnGLf_dmU_AQWtd89yVdlVJdfBXTYxP0N9Y46mhMVeTMSN_eCSAn",
+      "status": "rejected-as-expected",
+      "vmError": -765,
+      "userErrorCode": "16902"
+    },
+    {
+      "label": "bidder B reveal",
+      "signature": "tsngfNH08NjHYucZcvy_nVwOOlqbxWbsI1Qc982Zmiu_bV8UDb3XAaqbm8m63PJGhQTxm6ovzOMD5KixBpVSeQCiFf",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    },
+    {
+      "label": "settle",
+      "signature": "tsXtArUcEM85u7sbPoEr1myFDbso7fTgnpo-4zraQa2TUx6gIU-6Rl72BmSuRUo5UI5filDv7ubs10C8mmpQ1lAyI7",
+      "status": "success",
+      "vmError": 0,
+      "userErrorCode": "0"
+    }
+  ],
+  "abi": {
+    "address": "ta5FIM4TfGk9Y9YSdToiBMQbrn9tisa0WxKTCKTRNsEhNA",
+    "publication": "tsDbD4dbutDZjJ28huZ6geOCaRQFz0QOFBNes96ppkmO8KBVu_TjwNRUc-wMvna_zpTV_ztNuJYP9XuyJekVGmCSBw",
+    "sha256": "48c8845ab3a7a1fcbf875ced9477194e31dab0a22704a4ab6342a1df8306b47c",
+    "revision": "0"
+  }
+}
