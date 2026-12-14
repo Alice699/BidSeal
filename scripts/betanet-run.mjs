@@ -58,12 +58,13 @@ const current=async()=>BigInt((await client.node.getStatus()).finalizedSlot);
 let budget=35;
 let chainIdRequest;
 async function prepare(round,i,instructionData){
- const [height,account,chainId]=await Promise.all([
+ const [height,account,chainId,data]=await Promise.all([
   client.blocks.getBlockHeight(),client.accounts.get(bidders[i].publicKey,{view:AccountView.FULL}),
-  chainIdRequest ??= client.chain.getChainId()
+  chainIdRequest ??= client.chain.getChainId(),
+  typeof instructionData==='function'?instructionData():instructionData
  ]);
  if(account.meta?.nonce===undefined)throw Error('Cannot verify payer nonce');
- return client.transactions.buildAndSign({feePayer:bidders[i],program,header:{nonce:account.meta.nonce,startSlot:height.locallyExecuted,chainId,fee:0n,computeUnits:300000,stateUnits:2,memoryUnits:1000,expiryAfter:350},accounts:{readWrite:[round.address],readOnly:[]},instructionData});
+ return client.transactions.buildAndSign({feePayer:bidders[i],program,header:{nonce:account.meta.nonce,startSlot:height.locallyExecuted,chainId,fee:0n,computeUnits:300000,stateUnits:2,memoryUnits:1000,expiryAfter:350},accounts:{readWrite:[round.address],readOnly:[]},instructionData:data});
 }
 async function send(label,round,tx,expectedError=0n){
  if (--budget < 0) throw Error('Public transaction budget exceeded');
@@ -78,25 +79,28 @@ async function send(label,round,tx,expectedError=0n){
  throw Error(label+' outcome uncertain: '+sig);
 }
 const tx=async(label,round,i,data,error)=>send(label,round,await prepare(round,i,data),error);
-async function setup(name,commitEnd,revealEnd) {
+async function setup(name,commitEnd,revealEnd,amounts=[37n,59n]) {
  const seed=Buffer.alloc(32);seed.write(name);
  const {address}=client.helpers.deriveProgramAddress({programAddress:program,seed});
  const round={address,commitEnd,revealEnd};
- const proof=await client.proofs.generate({address,proofType:StateProofType.CREATING});
- const len=Buffer.alloc(4); len.writeUInt32LE(proof.proof.length);
  const keys=bidders.slice(0,2).map(b=>Buffer.from(b.publicKey.toBytes()));
- round.bids=[Buffer.concat([le(37n),randomBytes(32)]),Buffer.concat([le(59n),randomBytes(32)])];
+ round.bids=amounts.map(amount=>Buffer.concat([le(amount),randomBytes(32)]));
  round.commits=round.bids.map((b,i)=>Buffer.concat([prefix(1), createHash('sha256').update(Buffer.concat([Buffer.from('BSL2'),Buffer.from(Pubkey.from(address).toBytes()),keys[i],b])).digest()]));
- await tx(name+' init',round,0,Buffer.concat([prefix(0),seed,len,...keys,le(commitEnd),le(revealEnd),Buffer.from(proof.proof)]));
+ await tx(name+' init',round,0,async()=>{
+  const proof=await client.proofs.generate({address,proofType:StateProofType.CREATING});
+  const len=Buffer.alloc(4); len.writeUInt32LE(proof.proof.length);
+  return Buffer.concat([prefix(0),seed,len,...keys,le(commitEnd),le(revealEnd),Buffer.from(proof.proof)]);
+ });
  return round;
 }
-async function state(round,expected) {
+async function state(round,expected,expectedBids) {
  const account=await client.accounts.get(round.address,{view:AccountView.FULL});
  const d=Buffer.from(account.data?.data??[]);
  if(account.meta?.owner?.toThruFmt()!==program || d.length!==164 || d[0]!==2 ||
     d.readBigUInt64LE(148)!==round.commitEnd || d.readBigUInt64LE(156)!==round.revealEnd ||
     !Buffer.from(expected).equals(d.subarray(1,4))) throw Error('Round account differs from expected outcome '+round.address);
  const verified={label:'state verified',round:round.address,commits:d[1],reveals:d[2],outcome:d[3],bids:[d.readBigUInt64LE(132),d.readBigUInt64LE(140)]};
+ if (expectedBids && !verified.bids.every((bid,i)=>bid===expectedBids[i])) throw Error('Unexpected amount stored in round '+round.address);
  log(verified);return verified;
 }
 async function until(slot){
@@ -126,6 +130,30 @@ async function smoke(id){
  await tx('cancel incomplete round',cancelled,settler,prefix(3));
  await tx('reject second settlement',main,settler,prefix(3),0x4204n);
  await state(main,[3,1,1]); await state(cancelled,[1,0,3]);
+}
+async function twoReveal(id){
+ if(bidders.length!==3)throw Error('Provide a distinct activated BIDSEAL_SETTLER_ALIAS');
+ const base=await current(), commitEnd=base+850n, revealEnd=commitEnd+850n;
+ const cases=[
+  {name:'highest-bid',amounts:[37n,59n],outcome:2},
+  {name:'equal-bids',amounts:[37n,37n],outcome:1},
+ ];
+ for(const [i,scenario] of cases.entries()){
+  scenario.round=await setup('v2-'+id+'-both-'+i,commitEnd,revealEnd,scenario.amounts);
+ }
+ log({label:'two-reveal plan',commitEnd,revealEnd,settler:bidders[2].publicKey.toThruFmt(),
+      cases:cases.map(({name,amounts,outcome,round})=>({name,amounts,outcome,round:round.address}))});
+ for(const {name,round} of cases){
+  await tx(name+' A commit',round,0,round.commits[0]);
+  await tx(name+' B commit',round,1,round.commits[1]);
+ }
+ await until(commitEnd);
+ for(const {name,amounts,outcome,round} of cases){
+  await tx(name+' A reveal',round,0,Buffer.concat([prefix(2),round.bids[0]]));
+  await tx(name+' B reveal',round,1,Buffer.concat([prefix(2),round.bids[1]]));
+  await tx(name+' finalize',round,2,prefix(3));
+  await state(round,[3,3,outcome],amounts);
+ }
 }
 async function compare(id){
  const base=await current(), done=base+2300n, reveal=done+350n;
@@ -157,6 +185,7 @@ try{
    if(bidders.length!==3)throw Error('Provide a distinct activated BIDSEAL_SETTLER_ALIAS');
    await smoke(randomBytes(4).toString('hex'));
   }
+  else if(process.argv[2]==='two-reveal') await twoReveal(randomBytes(4).toString('hex'));
   else if(process.argv[2]==='compare') await compare(randomBytes(4).toString('hex'));
-  else throw Error('Use smoke or compare');
+  else throw Error('Use smoke, two-reveal, or compare');
 }finally{for(const b of bidders)b.privateKey.fill(0);}

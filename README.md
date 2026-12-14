@@ -52,6 +52,7 @@ export BIDSEAL_BIDDER_A=your-betanet-bidder-a
 export BIDSEAL_BIDDER_B=your-betanet-bidder-b
 export BIDSEAL_SETTLER_ALIAS=your-betanet-third-account
 node scripts/betanet-run.mjs smoke
+node scripts/betanet-run.mjs two-reveal
 node scripts/betanet-run.mjs compare
 ```
 
