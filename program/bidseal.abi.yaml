@@ -1,0 +1,115 @@
+abi:
+  package: thru.program.bidseal
+  name: BidSeal
+  abi-version: 1
+  package-version: "1.0.0"
+  description: Two-bidder commit-reveal auction demo for Thru Betanet, without custody or payouts.
+  imports: []
+  options:
+    program-metadata:
+      root-types:
+        instruction-root: BidSealInstruction
+        account-root: BidSealState
+types:
+  - name: BidSealInstruction
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: opcode
+            field-type: { primitive: u8 }
+          - name: payload
+            field-type:
+              enum:
+                packed: true
+                tag-ref: { field-ref: { path: [opcode] } }
+                variants:
+                  - name: initialize
+                    tag-value: 0
+                    variant-type: { type-ref: { name: Initialize } }
+                  - name: commit
+                    tag-value: 1
+                    variant-type: { type-ref: { name: Commit } }
+                  - name: reveal
+                    tag-value: 2
+                    variant-type: { type-ref: { name: Reveal } }
+                  - name: settle
+                    tag-value: 3
+                    variant-type: { type-ref: { name: Settle } }
+  - name: Bytes32
+    kind:
+      array:
+        size: { literal: { u64: 32 } }
+        element-type: { primitive: u8 }
+  - name: Initialize
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: seed
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: proof_size
+            field-type: { primitive: u32 }
+          - name: bidder_a
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: bidder_b
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: creation_proof
+            field-type:
+              array:
+                size: { field-ref: { path: [proof_size] } }
+                element-type: { primitive: u8 }
+  - name: Commit
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: commitment
+            field-type: { type-ref: { name: Bytes32 } }
+  - name: Reveal
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: amount
+            field-type: { primitive: u64 }
+          - name: salt
+            field-type: { type-ref: { name: Bytes32 } }
+  - name: Settle
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+  - name: BidSealState
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: version
+            field-type: { primitive: u8 }
+          - name: commitment_mask
+            field-type: { primitive: u8 }
+          - name: reveal_mask
+            field-type: { primitive: u8 }
+          - name: winner_index
+            field-type: { primitive: u8 }
+          - name: bidder_a
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: bidder_b
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: commitment_a
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: commitment_b
+            field-type: { type-ref: { name: Bytes32 } }
+          - name: bid_a
+            field-type: { primitive: u64 }
+          - name: bid_b
+            field-type: { primitive: u64 }
