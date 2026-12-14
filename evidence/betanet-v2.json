@@ -29,6 +29,32 @@
       ],
       "commit_end_slot": 7406830,
       "reveal_end_slot": 7407250
+    },
+    {
+      "case": "highest-bid",
+      "address": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "commits": 3,
+      "reveals": 3,
+      "outcome": 2,
+      "amounts": [
+        37,
+        59
+      ],
+      "commit_end_slot": 7439587,
+      "reveal_end_slot": 7440437
+    },
+    {
+      "case": "equal-bids",
+      "address": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "commits": 3,
+      "reveals": 3,
+      "outcome": 1,
+      "amounts": [
+        37,
+        37
+      ],
+      "commit_end_slot": 7439587,
+      "reveal_end_slot": 7440437
     }
   ],
   "functionality_receipts": [
@@ -151,6 +177,86 @@
       "vm_error": -765,
       "user_error": "16900",
       "compute_units": 6294
+    },
+    {
+      "case": "highest-bid A commit",
+      "signature": "tsm3sY1-NyhysjPQkEkSGkavUNgvVtjO3mDeaROTrGj24N40NBlcFuwMJ9yzDOCcqVp94i9A_Yt7SJq_TYemiYCSEQ",
+      "round": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8463
+    },
+    {
+      "case": "highest-bid B commit",
+      "signature": "ts7GPZWe-Qa2vkq6gqkeN7dRLZjI4ZfVDFp2mzBwBIXuqSJP7Ue0G4gnVscnAIaVYzPJiD0AUQDrCxiEBk1kKXBR5r",
+      "round": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8545
+    },
+    {
+      "case": "highest-bid A reveal",
+      "signature": "tsQvdxrg27Nu3AV0roQZU7bmQbRBVgFppnuq280xRIsb_tpCq4s2hRuP6aU30eU03vfPLvebFCdaG_ttvULbBBCCDx",
+      "round": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 35726
+    },
+    {
+      "case": "highest-bid B reveal",
+      "signature": "tsIl175i2T0c8NxmskIQF4bLYIdwJ03adiBLO2M9B6YEDHPxXEbaDuIFBWhglp2rSDCQRPFyg6ZsD796BLGBQbBBqP",
+      "round": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 35808
+    },
+    {
+      "case": "highest-bid finalize",
+      "signature": "tsLS-eLDlBaF3-JyudgpwDibtFjSR9zeGbTL5ozaWM4yFg1A47g9imW_cuxPfS5EYN-cms02Pem-FXQUXu7JQPDyEQ",
+      "round": "taLnNB5EU9Wy0d1gCV9YjBuMRSUpGTXo41fUMnHR0JmIRB",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 7375
+    },
+    {
+      "case": "equal-bids A commit",
+      "signature": "tssEyEuEpCj_j-QomKTo6V7YOOB-4Iyo4_ol7XiV6NVKA02OCb0P_wUZMNli69zwDpFKCsf2Q-2Uh234xk9hFnAiGn",
+      "round": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8463
+    },
+    {
+      "case": "equal-bids B commit",
+      "signature": "tsQx74fE3NP8pke93K_C1Ngmsm1_xvK-h5GhB78csPeBdEY0C0MjJbQkYNAF8_Wn84mvxiXO7YIWDjzYQoymyFDR0x",
+      "round": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8545
+    },
+    {
+      "case": "equal-bids A reveal",
+      "signature": "ts2U-bmVPv6T3dMNejrWKpGDFG4638Kg5dg-WZ1jrCmWVUW5PX09mtZt3T5FPc9AXIvVA5ryWEXIuGRowX0HucCCLD",
+      "round": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 35726
+    },
+    {
+      "case": "equal-bids B reveal",
+      "signature": "tsWZQfZPdi3f3c24xdD86CoBZnpLGFpnouxZzysYsmEhAW8MGMQ_ON_Nl6BmCl4Tn6icoYkHsK3kv3r-qyi2i3DSLk",
+      "round": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 35808
+    },
+    {
+      "case": "equal-bids finalize",
+      "signature": "ts0TPd5ZenmUBCRP6-hMn8hPXQu0IgePL3a-qXiph1OOirUPLeUYPyLr48H2fJbF2oju5AUcKb6vC_j7kkPk86BCSF",
+      "round": "taEfcp3B1ykH2PYr1gvYcWVZn809_FiJ5Ey9kwp2adln9v",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 7375
     }
   ],
   "abi_account": "taOHBmHHM8t07SXR5L6Nu7cg2kTZ0Oeonuw-4KaJA_LlBw",
@@ -184,6 +290,66 @@
       "case": "cancel incomplete round",
       "signature": "tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP",
       "slot": "7407401",
+      "payer": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp"
+    },
+    {
+      "case": "highest-bid A commit",
+      "signature": "tsm3sY1-NyhysjPQkEkSGkavUNgvVtjO3mDeaROTrGj24N40NBlcFuwMJ9yzDOCcqVp94i9A_Yt7SJq_TYemiYCSEQ",
+      "slot": "7438894",
+      "payer": "ta0-kE4gOc8En_9uJ2nDaLUMwj27rlvL_QFkLSDwpODbl_"
+    },
+    {
+      "case": "highest-bid B commit",
+      "signature": "ts7GPZWe-Qa2vkq6gqkeN7dRLZjI4ZfVDFp2mzBwBIXuqSJP7Ue0G4gnVscnAIaVYzPJiD0AUQDrCxiEBk1kKXBR5r",
+      "slot": "7439002",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "highest-bid A reveal",
+      "signature": "tsQvdxrg27Nu3AV0roQZU7bmQbRBVgFppnuq280xRIsb_tpCq4s2hRuP6aU30eU03vfPLvebFCdaG_ttvULbBBCCDx",
+      "slot": "7439662",
+      "payer": "ta0-kE4gOc8En_9uJ2nDaLUMwj27rlvL_QFkLSDwpODbl_"
+    },
+    {
+      "case": "highest-bid B reveal",
+      "signature": "tsIl175i2T0c8NxmskIQF4bLYIdwJ03adiBLO2M9B6YEDHPxXEbaDuIFBWhglp2rSDCQRPFyg6ZsD796BLGBQbBBqP",
+      "slot": "7439709",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "highest-bid finalize",
+      "signature": "tsLS-eLDlBaF3-JyudgpwDibtFjSR9zeGbTL5ozaWM4yFg1A47g9imW_cuxPfS5EYN-cms02Pem-FXQUXu7JQPDyEQ",
+      "slot": "7439752",
+      "payer": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp"
+    },
+    {
+      "case": "equal-bids A commit",
+      "signature": "tssEyEuEpCj_j-QomKTo6V7YOOB-4Iyo4_ol7XiV6NVKA02OCb0P_wUZMNli69zwDpFKCsf2Q-2Uh234xk9hFnAiGn",
+      "slot": "7439111",
+      "payer": "ta0-kE4gOc8En_9uJ2nDaLUMwj27rlvL_QFkLSDwpODbl_"
+    },
+    {
+      "case": "equal-bids B commit",
+      "signature": "tsQx74fE3NP8pke93K_C1Ngmsm1_xvK-h5GhB78csPeBdEY0C0MjJbQkYNAF8_Wn84mvxiXO7YIWDjzYQoymyFDR0x",
+      "slot": "7439204",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "equal-bids A reveal",
+      "signature": "ts2U-bmVPv6T3dMNejrWKpGDFG4638Kg5dg-WZ1jrCmWVUW5PX09mtZt3T5FPc9AXIvVA5ryWEXIuGRowX0HucCCLD",
+      "slot": "7439839",
+      "payer": "ta0-kE4gOc8En_9uJ2nDaLUMwj27rlvL_QFkLSDwpODbl_"
+    },
+    {
+      "case": "equal-bids B reveal",
+      "signature": "tsWZQfZPdi3f3c24xdD86CoBZnpLGFpnouxZzysYsmEhAW8MGMQ_ON_Nl6BmCl4Tn6icoYkHsK3kv3r-qyi2i3DSLk",
+      "slot": "7439906",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "equal-bids finalize",
+      "signature": "ts0TPd5ZenmUBCRP6-hMn8hPXQu0IgePL3a-qXiph1OOirUPLeUYPyLr48H2fJbF2oju5AUcKb6vC_j7kkPk86BCSF",
+      "slot": "7439964",
       "payer": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp"
     }
   ],
