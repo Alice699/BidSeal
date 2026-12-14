@@ -1,0 +1,191 @@
+{
+  "network": "Thru Betanet",
+  "program": "ta_H8t2Eu6Jh4kPVisC21kK1UyEY1yfRGBCt1KuMGCYtQ9",
+  "deploy_transaction": "tsmnxRbqd3bZgiZIICMZAifECe79hvH43xYjP7hr9mwfu2AXShA82SY3zQlFAR6L8CC_GE2TJpOoXzwNfX8YhrCyCH",
+  "program_sha256": "291e212a5daff8c7656cba14d4831a68610bf6f1505f6d8c9ed3b244cd954253",
+  "abi_sha256": "df6c649dd40bfbc757306c01b87262f1df140eee834bf0936a242a89a66a5c04",
+  "settler": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp",
+  "rounds": [
+    {
+      "address": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "commits": 3,
+      "reveals": 1,
+      "outcome": 1,
+      "amounts": [
+        37,
+        0
+      ],
+      "commit_end_slot": 7406830,
+      "reveal_end_slot": 7407250
+    },
+    {
+      "address": "taBSfoWYwXLU6czm8f69ggP7iKT6inytbIYTTyWGK52LBv",
+      "commits": 1,
+      "reveals": 0,
+      "outcome": 3,
+      "amounts": [
+        0,
+        0
+      ],
+      "commit_end_slot": 7406830,
+      "reveal_end_slot": 7407250
+    }
+  ],
+  "functionality_receipts": [
+    {
+      "case": "v2-775d7449-main init",
+      "signature": "ts4_hExAQcbJFj5bUvOXIkzkDd4NpaXfCHeNaZ3Qc7ALX2uukdSKVJJx9KvW0AM7fOgA8PZeJ6nSdxKo-CyuhbBh7J",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 11063
+    },
+    {
+      "case": "v2-775d7449-cancel init",
+      "signature": "tsFgRbHIAQoaXGczPUmDQJIlaWs0Tt1w3evJwX9A_ETEbM8DavF4Hk4ekTyUlzfFY56NgkBDb13dVhGdnr8tgWAR9m",
+      "round": "taBSfoWYwXLU6czm8f69ggP7iKT6inytbIYTTyWGK52LBv",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 11063
+    },
+    {
+      "case": "A commit",
+      "signature": "tsoRHAvdMjJYf4h3B7y4A_9FqjQxZjV9y9cwT4uamDh4jRCXKdv8wxqwEADOpg3RpDSa9zyIyk_QPXjOUii6xMBR_7",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8463
+    },
+    {
+      "case": "B commit",
+      "signature": "tsQht5xRCPsuytYuMrLHJAsR1vycZnec9C1jqprlcIOn2qybJ9webk6pHET-CCGSI8uqUWSkcuHNIr0VO2nf1iDh_S",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8545
+    },
+    {
+      "case": "sole commit",
+      "signature": "ts7NtJHVHGKDOdbnOppFkUOhCp0qbzP6KKubmPlwNqFuVQYyEw1CGV7MUI8lyYqna3y1-t3jvgUOCAe_BRbYCEBCBV",
+      "round": "taBSfoWYwXLU6czm8f69ggP7iKT6inytbIYTTyWGK52LBv",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 8463
+    },
+    {
+      "case": "A duplicate commit",
+      "signature": "ts8rSQN7ZDteBXJuNSJxP5NyWRdKAqhMhLrQdqmotwnD2-Bl0OwiXnMpj3Ns4ODHakJEsJz2p9H8VrOjdW9v4TAxxy",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16901",
+      "compute_units": 7129
+    },
+    {
+      "case": "outsider commit",
+      "signature": "tsI5xyy8YhyRTOBy4u2gbshP4cwZLRdSh_vMRua_9uDJ7lL0YIdBvHMBS-O2jgP1iTk8PWbN1fJPaK-u-JKD0NCx7Z",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16899",
+      "compute_units": 6458
+    },
+    {
+      "case": "early reveal",
+      "signature": "ts4nvesXp9qWTvwZFISJDnhUnpKMqwP9vxV6wTn_BHB4if38SqMpF9OIkJJ4UkAhR6InF_L_7BootFYg4oInFTDx5s",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16900",
+      "compute_units": 7311
+    },
+    {
+      "case": "wrong salt",
+      "signature": "ts2QLYgrkOO0k9pW_2n0Z0_-7S0gtZkExiv0QwlNx2X1w_5_hrQZX_RtdZaNjgLhgWhXt4-lbs0rwLrG8ID72OCCBJ",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16902",
+      "compute_units": 34156
+    },
+    {
+      "case": "A reveal",
+      "signature": "tsEF-EFgMSP9l26S9WnigSCVzVkw21FYFuJLVnPjF-yaBYRFFcOGlwQYVv1geskSkJiyNsy-FgNl_nIWv3tr9NCxno",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 35726
+    },
+    {
+      "case": "late commit",
+      "signature": "tsuQUWSMjRmL0OTP5RpcXZW3TMskit5zsnQrrb5CGbvFtwVggAtEfWGZRLEXfp5VuENEoZzwjzufHuzVKysGQBCR_D",
+      "round": "taBSfoWYwXLU6czm8f69ggP7iKT6inytbIYTTyWGK52LBv",
+      "vm_error": -765,
+      "user_error": "16900",
+      "compute_units": 7200
+    },
+    {
+      "case": "late reveal",
+      "signature": "tsJ_aO7m83v2Sex7iatYtImJQ6raspF9rop2wEc8S7-ZTByCRLGOYKqbJ6YfY7jdItVCMT7sWig3gTtrB_DgrfCCC7",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16900",
+      "compute_units": 7397
+    },
+    {
+      "case": "settle without B reveal",
+      "signature": "tsoKlOfjSyjwk1jMXFA3aASYmuCrcy1QpKOwMJmCXIjKIWWmQOhk-X0TxEel8zwnN34VOI9PuVEq1-xBHuCnYQCRud",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 7353
+    },
+    {
+      "case": "cancel incomplete round",
+      "signature": "tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP",
+      "round": "taBSfoWYwXLU6czm8f69ggP7iKT6inytbIYTTyWGK52LBv",
+      "vm_error": 0,
+      "user_error": "0",
+      "compute_units": 7349
+    },
+    {
+      "case": "reject second settlement",
+      "signature": "ts4k1gWl6o4GUo0B6sk7nJBPc4TQ4uVGFTMKWBKvJHpK8DtPcuIIC-voHcpfuwZUvKWBQVpOFdKgqDGPCOQ1VvAR2y",
+      "round": "taUzR8ngAWDO_EhjQ11QV9buQmHkZPFn2GxSu5_xl-_VCM",
+      "vm_error": -765,
+      "user_error": "16900",
+      "compute_units": 6294
+    }
+  ],
+  "abi_account": "taOHBmHHM8t07SXR5L6Nu7cg2kTZ0Oeonuw-4KaJA_LlBw",
+  "abi_transaction": "ts59F0Y15MPbVVvsGvIdNvdkpHlJgqC-qxal90rKLo9LAPEIaaAPZis1c0ovj-8QOYdRb6cvRl4kFDdVYNjNh_CCCd",
+  "verified_inclusion": [
+    {
+      "case": "A reveal",
+      "signature": "tsEF-EFgMSP9l26S9WnigSCVzVkw21FYFuJLVnPjF-yaBYRFFcOGlwQYVv1geskSkJiyNsy-FgNl_nIWv3tr9NCxno",
+      "slot": "7407026",
+      "payer": "ta0-kE4gOc8En_9uJ2nDaLUMwj27rlvL_QFkLSDwpODbl_"
+    },
+    {
+      "case": "late commit",
+      "signature": "tsuQUWSMjRmL0OTP5RpcXZW3TMskit5zsnQrrb5CGbvFtwVggAtEfWGZRLEXfp5VuENEoZzwjzufHuzVKysGQBCR_D",
+      "slot": "7407100",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "late reveal",
+      "signature": "tsJ_aO7m83v2Sex7iatYtImJQ6raspF9rop2wEc8S7-ZTByCRLGOYKqbJ6YfY7jdItVCMT7sWig3gTtrB_DgrfCCC7",
+      "slot": "7407323",
+      "payer": "ta6r6YqMxswWYCBYwFaO8h7tPx2WMUwoPMRQjPx-WSqByI"
+    },
+    {
+      "case": "settle without B reveal",
+      "signature": "tsoKlOfjSyjwk1jMXFA3aASYmuCrcy1QpKOwMJmCXIjKIWWmQOhk-X0TxEel8zwnN34VOI9PuVEq1-xBHuCnYQCRud",
+      "slot": "7407364",
+      "payer": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp"
+    },
+    {
+      "case": "cancel incomplete round",
+      "signature": "tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP",
+      "slot": "7407401",
+      "payer": "tanxIqwlnTHEGNC6lUR18KLB2WDUuogZc6jj5YjtFy1QNp"
+    }
+  ],
+  "program_and_abi_match_readback": true
+}

@@ -1,48 +1,60 @@
 # BidSeal
 
-BidSeal is a two-bidder sealed-bid auction demo built in C for **Thru Betanet**. Each bidder commits to a salted hash and then reveals the bid. The program verifies the reveal and records the highest valid bid on-chain. Ties go to bidder A, the first bidder named at initialization.
+A two-bidder sealed-bid auction for Thru Betanet, written in C. BidSeal records the result, not a transfer: there is no custody, payment, or frontend.
 
-## Verified round on Betanet
+V2 adds slot deadlines and permissionless finalization. The original deployment is unchanged; its receipts are in [evidence/betanet.json](evidence/betanet.json).
 
-Bidder A revealed **37**, bidder B revealed **59**, and the program recorded bidder B as the winner. A reveal with the wrong salt was rejected. The bid numbers are test values, not amounts transferred.
+## Round rules
 
-| Artifact | Explorer |
+| Phase | Rule |
 | --- | --- |
-| Program | [BidSeal program](https://scan.thru.org/address/taEm7xCK1nsq8O_85yV5ne6M9Ac5mbU1WdieidND2SSdYc?network=betanet) |
-| Deployment | [Deploy transaction](https://scan.thru.org/tx/ts9pkCHpIj_xOFGFRZf1hoWIiCHEpxzXys4Umu9OfATGiEOuJ2j1fZrWuXdBgOrGNw2RPcFRvUKK72UDXtqPkuAB7K?network=betanet) |
-| Round | [Auction account](https://scan.thru.org/address/taHfQ0XVGqRirhAdeaRXwp-gkivoTP3ORCbUGrMBOnTeHz?network=betanet) |
-| Wrong salt | [Rejected reveal](https://scan.thru.org/tx/tsgeBJL0TWsq6IvYdWMdWJIOlxxmJ0MnmQWbYYUnGLf_dmU_AQWtd89yVdlVJdfBXTYxP0N9Y46mhMVeTMSN_eCSAn?network=betanet) |
-| Settlement | [Winning bid transaction](https://scan.thru.org/tx/tsXtArUcEM85u7sbPoEr1myFDbso7fTgnpo-4zraQa2TUx6gIU-6Rl72BmSuRUo5UI5filDv7ubs10C8mmpQ1lAyI7?network=betanet) |
-| ABI | [ABI account](https://scan.thru.org/address/ta5FIM4TfGk9Y9YSdToiBMQbrn9tisa0WxKTCKTRNsEhNA?network=betanet) · [Publication transaction](https://scan.thru.org/tx/tsDbD4dbutDZjJ28huZ6geOCaRQFz0QOFBNes96ppkmO8KBVu_TjwNRUc-wMvna_zpTV_ztNuJYP9XuyJekVGmCSBw?network=betanet) |
+| Commit | Before the commit deadline, each named bidder may submit one commitment. |
+| Reveal | From the commit deadline (inclusive) to the reveal deadline (exclusive). Both commitments must exist. |
+| Finalize | Anybody can finalize after both reveals or at the reveal deadline. One valid reveal wins if both committed; no valid reveals means cancellation. |
+| Tie | Bidder A, the first bidder named at initialization, wins an equal bid. |
 
-Run the read-only verifier to copy the result directly from Betanet. No wallet, API key or faucet is needed for this check:
+The deadlines are read from the executing block's slot, not from the submitter's transaction header. Finalized and cancelled rounds reject further changes. Amounts are positive little-endian u64 values. A commitment is SHA-256 of `"BSL2" || round_pubkey || bidder_pubkey || bid_u64_le || salt_32`. Use a fresh cryptographically random 32-byte salt for each commit. Do not submit a real reveal early: a rejected transaction can still expose the bid and salt.
 
-```sh
-python3 scripts/verify_round.py
-```
+A bidder can still withhold a reveal. The deadline prevents a stuck round, not strategic withholding; this demo has no deposits or penalties.
+The [ABI](program/bidseal.abi.yaml) describes the instruction payloads and the round account. Outcome values are 0 (open), 1 (A wins), 2 (B wins), and 3 (cancelled).
 
-The script requires the Thru CLI on PATH and a working Betanet RPC connection. It checks that the round account belongs to BidSeal and that the recorded winner matches the revealed bids. If your CLI lives elsewhere, pass `--cli /path/to/thru`. See [all public receipts](evidence/betanet.json) for the two commitments and successful reveals.
+## Verified on Betanet
 
-## Build the program
+- [BidSeal v2 program](https://scan.thru.org/address/ta_H8t2Eu6Jh4kPVisC21kK1UyEY1yfRGBCt1KuMGCYtQ9?network=betanet)
+- [On-chain v2 ABI](https://scan.thru.org/address/taOHBmHHM8t07SXR5L6Nu7cg2kTZ0Oeonuw-4KaJA_LlBw?network=betanet), read back and matched to the repository file.
+- [Settlement by an independent account](https://scan.thru.org/tx/tsoKlOfjSyjwk1jMXFA3aASYmuCrcy1QpKOwMJmCXIjKIWWmQOhk-X0TxEel8zwnN34VOI9PuVEq1-xBHuCnYQCRud?network=betanet): A revealed 37; B missed the deadline. A won.
+- [Cancellation after a sole commitment](https://scan.thru.org/tx/tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP?network=betanet): a third account closed the incomplete round.
+- Duplicate commits, commits from an outsider, early and late reveals, late commits, an incorrect salt, and a second finalization were rejected.
 
-Install the Thru **v0.5.6** RISC-V toolchain and C SDK using the [DevKit guide](https://thru.org/docs/program-development/setting-up-thru-devkit/). Then:
+See [receipts](evidence/betanet-v2.json) or run `python3 scripts/verify_v2_round.py` to read both auction accounts without a signing key.
+
+## Build and test
+
+Install the Thru v0.5.6 toolchain and C SDK using the [DevKit guide](https://thru.org/docs/program-development/setting-up-thru-devkit/).
 
 ```sh
 make -C program -j1
 thru abi analyze --files program/bidseal.abi.yaml
+cc -std=c11 -Wall -Wextra -Werror -Iprogram/examples tests/policy.c -o /tmp/bidseal-policy
+/tmp/bidseal-policy
 ```
 
-The image is written to `program/build/thruvm/bin/bidseal.bin`. The versioned ABI's display name is **BidSeal**; its managed program seed is `bidseal-v1`. The on-chain ABI was published separately without changing the executable program address. The instruction and state layouts were checked against bytes from the actual Betanet round.
+The C policy test exercises slot boundaries, incomplete rounds, one-sided reveals, normal settlement, and ties. It runs the same policy functions used by the program; it does not run a validator or measure throughput.
 
-## How the demo works
+## Repeat the Betanet tests
 
-1. **Initialize:** name two distinct bidder accounts.
-2. **Commit:** each bidder signs a transaction containing only a 32-byte commitment.
-3. **Reveal:** after both commitments exist, the original bidder supplies their bid and 32-byte salt. The program compares the recalculated hash to the earlier commitment.
-4. **Settle:** after both reveals, anyone can request settlement. The program records the winner once.
+Use three distinct, activated **file-backed Betanet test keys** in the Thru CLI. Do not use a mainnet key. Requires Node.js 22+ and curl. The runner only sends to the official Betanet endpoint; it caps the number of submissions and stops on an unexpected result or rate limit.
 
-The commitment is SHA-256 of `"BSL1" || round_pubkey || bidder_pubkey || bid_u64_le || salt_32`. All instructions start with an opcode (u8) and a writable account index (little-endian u16). The layouts are described in [the ABI](program/bidseal.abi.yaml).
+```sh
+npm ci --ignore-scripts
+export BIDSEAL_CONFIRM_BETANET=1
+export BIDSEAL_BIDDER_A=your-betanet-bidder-a
+export BIDSEAL_BIDDER_B=your-betanet-bidder-b
+export BIDSEAL_SETTLER_ALIAS=your-betanet-third-account
+node scripts/betanet-run.mjs smoke
+node scripts/betanet-run.mjs compare
+```
 
-## What is out of scope
+The comparison runs matched pairs: both commits update one round, or one commit updates each of two independent rounds. Each arm uses the same bidder identities, program, resource limits, and submission path. Round setup is outside the timer. Results include transaction signatures, execution costs, and inclusion slots fetched from RPC. Client timing includes network and response buffering. Same-slot inclusion does not prove parallel execution, and the sample cannot establish maximum TPS.
 
-This is a Betanet demo, not a production auction. It has no time-based deadlines, cancellation path, deposits, payouts, refunds, frontend, or passkey integration. If a bidder does not reveal, the round cannot settle. It has not been audited or benchmarked for high throughput.
+See the [measured Betanet comparison](evidence/BETANET-V2-COMPARISON.md) and its raw receipts.
