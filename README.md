@@ -56,3 +56,5 @@ node scripts/betanet-run.mjs compare
 ```
 
 The comparison runs matched pairs: both commits update one round, or one commit updates each of two independent rounds. Each arm uses the same bidder identities, program, resource limits, and submission path. Round setup is outside the timer. Results include transaction signatures, execution costs, and inclusion slots fetched from RPC. Client timing includes network and response buffering. Same-slot inclusion does not prove parallel execution, and the sample cannot establish maximum TPS.
+
+See the [measured Betanet comparison](evidence/BETANET-V2-COMPARISON.md) and its raw receipts.
