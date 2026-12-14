@@ -113,7 +113,7 @@ async function smoke(id){
  await tx('sole commit',cancelled,0,cancelled.commits[0]);
  if(await current()+125n<commitEnd)await tx('A duplicate commit',main,0,main.commits[0],0x4205n);
  if(bidders.length===3)await tx('outsider commit',main,2,main.commits[0],0x4203n);
- if(await current()+125n<commitEnd) await tx('early reveal',main,0,Buffer.concat([prefix(2),main.bids[0]]),0x4204n);
+ if(await current()+125n<commitEnd) await tx('early reveal',main,0,Buffer.concat([prefix(2),le(1n),randomBytes(32)]),0x4204n);
  await until(commitEnd);
  const wrong=Buffer.from(main.bids[0]);wrong[8]^=1;
  await tx('wrong salt',main,0,Buffer.concat([prefix(2),wrong]),0x4206n);

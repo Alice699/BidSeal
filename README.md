@@ -13,9 +13,20 @@ V2 adds slot deadlines and permissionless finalization. The original deployment 
 | Finalize | Anybody can finalize after both reveals or at the reveal deadline. One valid reveal wins if both committed; no valid reveals means cancellation. |
 | Tie | Bidder A, the first bidder named at initialization, wins an equal bid. |
 
-The deadlines are read from the executing block's slot, not from the submitter's transaction header. Finalized and cancelled rounds reject further changes. Amounts are positive little-endian u64 values. A commitment is SHA-256 of `"BSL2" || round_pubkey || bidder_pubkey || bid_u64_le || salt_32`. Use a fresh cryptographically random 32-byte salt for each commit.
+The deadlines are read from the executing block's slot, not from the submitter's transaction header. Finalized and cancelled rounds reject further changes. Amounts are positive little-endian u64 values. A commitment is SHA-256 of `"BSL2" || round_pubkey || bidder_pubkey || bid_u64_le || salt_32`. Use a fresh cryptographically random 32-byte salt for each commit. Do not submit a real reveal early: a rejected transaction can still expose the bid and salt.
 
+A bidder can still withhold a reveal. The deadline prevents a stuck round, not strategic withholding; this demo has no deposits or penalties.
 The [ABI](program/bidseal.abi.yaml) describes the instruction payloads and the round account. Outcome values are 0 (open), 1 (A wins), 2 (B wins), and 3 (cancelled).
+
+## Verified on Betanet
+
+- [BidSeal v2 program](https://scan.thru.org/address/ta_H8t2Eu6Jh4kPVisC21kK1UyEY1yfRGBCt1KuMGCYtQ9?network=betanet)
+- [On-chain v2 ABI](https://scan.thru.org/address/taOHBmHHM8t07SXR5L6Nu7cg2kTZ0Oeonuw-4KaJA_LlBw?network=betanet), read back and matched to the repository file.
+- [Settlement by an independent account](https://scan.thru.org/tx/tsoKlOfjSyjwk1jMXFA3aASYmuCrcy1QpKOwMJmCXIjKIWWmQOhk-X0TxEel8zwnN34VOI9PuVEq1-xBHuCnYQCRud?network=betanet): A revealed 37; B missed the deadline. A won.
+- [Cancellation after a sole commitment](https://scan.thru.org/tx/tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP?network=betanet): a third account closed the incomplete round.
+- Duplicate commits, commits from an outsider, early and late reveals, late commits, an incorrect salt, and a second finalization were rejected.
+
+See [receipts](evidence/betanet-v2.json) or run `python3 scripts/verify_v2_round.py` to read both auction accounts without a signing key.
 
 ## Build and test
 
