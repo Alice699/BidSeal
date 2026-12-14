@@ -1,9 +1,9 @@
 abi:
   package: thru.program.bidseal
-  name: BidSeal
+  name: BidSeal v2
   abi-version: 1
-  package-version: "1.0.0"
-  description: Two-bidder commit-reveal auction demo for Thru Betanet, without custody or payouts.
+  package-version: "2.0.0"
+  description: Slot-based sealed-bid auction with permissionless finalization, without custody or payouts.
   imports: []
   options:
     program-metadata:
@@ -56,6 +56,10 @@ types:
             field-type: { type-ref: { name: Bytes32 } }
           - name: bidder_b
             field-type: { type-ref: { name: Bytes32 } }
+          - name: commit_end_slot
+            field-type: { primitive: u64 }
+          - name: reveal_end_slot
+            field-type: { primitive: u64 }
           - name: creation_proof
             field-type:
               array:
@@ -99,7 +103,7 @@ types:
             field-type: { primitive: u8 }
           - name: reveal_mask
             field-type: { primitive: u8 }
-          - name: winner_index
+          - name: outcome
             field-type: { primitive: u8 }
           - name: bidder_a
             field-type: { type-ref: { name: Bytes32 } }
@@ -112,4 +116,8 @@ types:
           - name: bid_a
             field-type: { primitive: u64 }
           - name: bid_b
+            field-type: { primitive: u64 }
+          - name: commit_end_slot
+            field-type: { primitive: u64 }
+          - name: reveal_end_slot
             field-type: { primitive: u64 }
