@@ -24,9 +24,11 @@ The [ABI](program/bidseal.abi.yaml) describes the instruction payloads and the r
 - [On-chain v2 ABI](https://scan.thru.org/address/taOHBmHHM8t07SXR5L6Nu7cg2kTZ0Oeonuw-4KaJA_LlBw?network=betanet), read back and matched to the repository file.
 - [Settlement by an independent account](https://scan.thru.org/tx/tsoKlOfjSyjwk1jMXFA3aASYmuCrcy1QpKOwMJmCXIjKIWWmQOhk-X0TxEel8zwnN34VOI9PuVEq1-xBHuCnYQCRud?network=betanet): A revealed 37; B missed the deadline. A won.
 - [Cancellation after a sole commitment](https://scan.thru.org/tx/tsf7tVPt4PwIRxYKWF-V8P0KXtf_u_X944NGnloLfIlRseXmoG-3kzeulYjcnXALsbTVU5Ggmm7fPDvdPXo9aIDiHP?network=betanet): a third account closed the incomplete round.
+- [Both bids revealed](https://scan.thru.org/tx/tsLS-eLDlBaF3-JyudgpwDibtFjSR9zeGbTL5ozaWM4yFg1A47g9imW_cuxPfS5EYN-cms02Pem-FXQUXu7JQPDyEQ?network=betanet): A revealed 37 and B revealed 59; B won. A third account finalized before the reveal deadline.
+- [Tie after both reveals](https://scan.thru.org/tx/ts0TPd5ZenmUBCRP6-hMn8hPXQu0IgePL3a-qXiph1OOirUPLeUYPyLr48H2fJbF2oju5AUcKb6vC_j7kkPk86BCSF?network=betanet): Both revealed 37; A won by the documented tie-break. A third account finalized before the reveal deadline.
 - Duplicate commits, commits from an outsider, early and late reveals, late commits, an incorrect salt, and a second finalization were rejected.
 
-See [receipts](evidence/betanet-v2.json) or run `python3 scripts/verify_v2_round.py` to read both auction accounts without a signing key.
+See [receipts](evidence/betanet-v2.json) or run `python3 scripts/verify_v2_round.py` to read all four auction accounts without a signing key.
 
 ## Build and test
 
@@ -52,6 +54,7 @@ export BIDSEAL_BIDDER_A=your-betanet-bidder-a
 export BIDSEAL_BIDDER_B=your-betanet-bidder-b
 export BIDSEAL_SETTLER_ALIAS=your-betanet-third-account
 node scripts/betanet-run.mjs smoke
+node scripts/betanet-run.mjs two-reveal
 node scripts/betanet-run.mjs compare
 ```
 
